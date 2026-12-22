@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ytnp — Gestionnaire de chaînes{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'channels_app/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="brand">ytnp</h1>
+            <p class="subtitle">Gestionnaire de chaînes vidéo offline</p>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

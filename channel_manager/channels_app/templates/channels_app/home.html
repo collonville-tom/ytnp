@@ -1,0 +1,16 @@
+{% extends "channels_app/base.html" %}
+
+{% block title %}Accueil — ytnp{% endblock %}
+
+{% block content %}
+<section class="status-card">
+    <h2>Service de gestion des chaînes opérationnel</h2>
+    <p>
+        L'enveloppe web du composant <strong>ytnp</strong> est démarrée et prête à
+        accueillir les prochaines fonctionnalités.
+    </p>
+    <p class="meta">
+        Sonde de santé disponible sur <a href="{% url 'channels_app:health' %}">/health/</a>.
+    </p>
+</section>
+{% endblock %}
