@@ -5,6 +5,20 @@ context: |
   All artifacts must be written in fr.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
+  Projet : ytnp — application de gestion vidéo offline.
+
+  Intention :
+  - Identifier l'ensemble des chaînes et abonnements YouTube des utilisateurs via authentification OAuth2 Google.
+  - Consolider localement en base de données la liste courante des chaînes suivies et les nouvelles vidéos publiées.
+  - Permettre le téléchargement dans un répertoire dédié, la sauvegarde et le visionnage ultérieur hors-ligne.
+
+  Architecture globale & contraintes :
+  - Multi-utilisateurs : gestion des chaînes, des nouvelles vidéos et des espaces de téléchargement séparés par utilisateur.
+  - Application principale : projet simple Python / Django offrant une IHM web basique et une base de données de consolidation.
+  - Déploiement et sécurité : déploiement dans Kubernetes sécurisé via Keycloak et HTTP-OIDC pour l'authentification applicative, couplé à OAuth2 Google par utilisateur pour l'accès YouTube.
+  - Découplage du téléchargement : séparer la gestion des chaînes et l'identification des nouvelles vidéos (application Django) du téléchargement effectif, délégué à un service back dédié alimenté par une file d'attente (ex. RabbitMQ ou Kafka, choix technique à préciser) qui notifie l'application principale pour acter chaque téléchargement.
+  - Éléments volontairement ouverts à ce stade : choix précis du broker de messages, moteur de base de données, mécanisme de détection des nouvelles vidéos, outil de téléchargement et modalités de visionnage (à raffiner dans les changements OpenSpec ultérieurs).
+
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
 # Example:
