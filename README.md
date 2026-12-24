@@ -45,7 +45,7 @@ Application de gestion vidéo offline à partir des abonnements YouTube.
 - **Application principale simple (Python / Django)** : IHM web basique et base de données consolidant les chaînes suivies, les nouvelles vidéos publiées et l'état des téléchargements.
 - **Multi-utilisateurs** : séparation des listes de chaînes, des vidéos détectées et des espaces de téléchargement par utilisateur.
 - **Déploiement & sécurité** : déploiement dans **Kubernetes** sécurisé en amont par **Keycloak + HTTP-OIDC** pour l'authentification applicative, couplé à **OAuth2 Google** par utilisateur pour l'accès aux abonnements YouTube.
-- **Téléchargement découplé** : séparation entre la gestion des chaînes / détection des nouvelles vidéos (application Django) et le téléchargement effectif, confié à un service back dédié consommant une file d'attente (ex. RabbitMQ ou Kafka) et notifiant l'application principale pour acter les téléchargements effectués.
+- **Téléchargement découplé** : séparation entre la gestion des chaînes / détection des nouvelles vidéos (application Django) et le téléchargement effectif, confié à un service back dédié (piste envisagée : `yt-dlp`) consommant une file d'attente (ex. RabbitMQ ou Kafka) et notifiant l'application principale pour acter les téléchargements effectués.
 
 ## Démarrage local & tests
 
